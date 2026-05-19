@@ -1,21 +1,4 @@
-# YewChat 💬
+# komunikasi via websocket
+![alt text](image.png)
+YewChat adalah aplikasi berbasis WebAssembly yang di-compile dari Rust menggunakan Yew framework. Saat user login, client membuka koneksi WebSocket ke server (port 8080) dan mengirim pesan register dengan username. Server menyimpan daftar user yang terhubung. Ketika user mengirim pesan, pesan tersebut dikirim via WebSocket ke server, lalu server broadcast ke semua client yang terhubung dalam format JSON {"message_type": "Message", "message_content": "..."}. Seperti pada gambar, disini Rifqi mengirim pesan, lalu pesan dapat diterima oleh chaeyoung, berlaku pula sebaliknya.
 
-> Source code for [Let’s Build a Websocket Chat Project With Rust and Yew 0.19 🦀](#)
-
-## Install
-
-1. Install the required toolchain dependencies:
-   ```npm i```
-
-2. Follow the YewChat post!
-
-## Branches
-
-This repository is divided to branches that correspond to the blog post sections:
-
-* main - The starter code.
-* routing - The code at the end of the Routing section.
-* components-part1 - The code at the end of the Components-Phase 1 section.
-* websockets - The code at the end of the Hello Websockets! section.
-* components-part2 - The code at the end of the Components-Phase 2 section.
-* websockets-part2 - The code at the end of the WebSockets-Phase 2 section.
