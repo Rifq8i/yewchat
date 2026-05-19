@@ -27,13 +27,46 @@ pub fn login() -> Html {
     };
 
     html! {
-       <div class="bg-gray-800 flex w-screen">
-            <div class="container mx-auto flex flex-col justify-center items-center">
-                <form class="m-4 flex">
-                    <input {oninput} class="rounded-l-lg p-4 border-t mr-0 border-b border-l text-gray-800 border-gray-200 bg-white" placeholder="Username" />
-                    <Link<Route> to={Route::Chat}> <button {onclick} disabled={username.len()<1} class="px-8 rounded-r-lg bg-violet-600	  text-white font-bold p-4 uppercase border-violet-600 border-t border-b border-r" >{"Go Chatting!"}</button></Link<Route>>
-                </form>
+        <div style="display:flex; flex-direction:column; align-items:center;
+                justify-content:center; min-height:100vh; width:100%;
+                background:#1a1a2e;">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <h1 style="font-size:3rem; color:#e94560; margin-bottom:0.5rem;">
+                    {"🦀 YewChat"}
+                </h1>
+                <p style="color:#aaa; font-size:1rem;">
+                    {"Obrolan realtime berbasis Rust & WebAssembly"}
+                </p>
             </div>
+            <div style="background:#16213e; padding:2rem; border-radius:16px;
+                        box-shadow:0 8px 32px rgba(0,0,0,0.4); width:320px;">
+                <p style="color:#ccc; margin-bottom:1rem; font-size:0.9rem;">
+                    {"Masukkan username untuk mulai:"}
+                </p>
+                <input
+                    type="text"
+                    placeholder="Username kamu..."
+                    oninput={oninput}
+                    style="width:100%; padding:10px 14px; border-radius:8px;
+                       border:2px solid #e94560; background:#0f3460;
+                       color:white; font-size:1rem; outline:none;
+                       margin-bottom:1rem;"
+                />
+                <Link<Route> to={Route::Chat}>
+                    <button
+                        onclick={onclick}
+                        disabled={username.len() < 2}
+                        style="width:100%; padding:12px; background:#e94560;
+                           color:white; border:none; border-radius:8px;
+                           font-size:1rem; cursor:pointer; font-weight:bold;"
+                    >
+                        {"Masuk ke Chat 🚀"}
+                    </button>
+                </Link<Route>>
+            </div>
+            <p style="color:#555; margin-top:2rem; font-size:0.8rem;">
+                {"Powered by Rust 🦀 + Yew + WebAssembly"}
+            </p>
         </div>
     }
 }
